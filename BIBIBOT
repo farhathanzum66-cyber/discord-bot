@@ -2,39 +2,31 @@ import discord
 from discord.ext import commands
 import requests
 
-# Set up bot intents
 intents = discord.Intents.default()
 intents.message_content = True
 
-# Create bot instance
 bot = commands.Bot(command_prefix='!', intents=intents)
 
-# Event: Bot is ready
 @bot.event
 async def on_ready():
     print(f'Logged in as {bot.user}')
 
-# Command: !hello
 @bot.command()
 async def hello(ctx):
     await ctx.send("Hello! I am your bot 🤖")
 
-# Command: !bye
 @bot.command()
 async def bye(ctx):
     await ctx.send("Goodbye! See you later 👋")
 
-# Command: !ping
 @bot.command()
 async def ping(ctx):
     await ctx.send("Pong! 🏓")
 
-# Command: !say
 @bot.command()
 async def say(ctx, *, text):
     await ctx.send(text)
 
-# Command: !meme with embed (images & GIFs from Meme API)
 @bot.command()
 async def meme(ctx):
     try:
@@ -51,17 +43,14 @@ async def meme(ctx):
         await ctx.send("Sorry, I couldn't fetch a meme right now 😅")
         print("Meme fetch error:", e)
 
-# Event: Respond to normal messages
 @bot.event
 async def on_message(message):
     if message.author == bot.user:
         return
 
-    # Auto-reply when someone types "hello"
     if "hello" in message.content.lower():
         await message.channel.send("Hi there! 😊")
 
-    # Make sure commands still work
     await bot.process_commands(message)
 
 bot.run('Upload Discord Bot Code (token removed)')
